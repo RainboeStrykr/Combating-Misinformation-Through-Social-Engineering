@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combating Misinformation — SDG 16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SLIDE WRAPPER (populated by JS in presentation mode) -->
+<div id="slideWrapper"></div>
+
+<!-- PRESENTATION TOGGLE -->
+<button class="present-toggle" onclick="togglePresentation()" id="presentBtn">
+  <i class="fas fa-presentation-screen"></i> Present
+</button>
+
+<!-- SLIDE NAV (visible in presentation mode) -->
+<div class="slide-nav" id="slideNav">
+  <button class="slide-nav-btn" id="prevBtn" onclick="changeSlide(-1)"><i class="fas fa-arrow-left"></i> Prev</button>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="slide-dots" id="slideDots"></div>
+    <div class="slide-counter" id="slideCounter"></div>
+  </div>
+  <button class="slide-nav-btn" id="nextBtn" onclick="changeSlide(1)">Next <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">InfoTrust ⟨/⟩ SDG16</a>
+  <ul class="nav-links">
+    <li><a href="#intro">Introduction</a></li>
+    <li><a href="#psychology">Psychology</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#defenders">Defenders</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#cta">Take Action</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#intro" onclick="toggleMenu()">Introduction</a>
+  <a href="#psychology" onclick="toggleMenu()">Psychology</a>
+  <a href="#cases" onclick="toggleMenu()">Case Studies</a>
+  <a href="#defenders" onclick="toggleMenu()">Defenders</a>
+  <a href="#tools" onclick="toggleMenu()">Tools</a>
+  <a href="#quiz" onclick="toggleMenu()">Quiz</a>
+  <a href="#cta" onclick="toggleMenu()">Take Action</a>
+  <a href="#refs" onclick="toggleMenu()">References</a>
+</div>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div style="position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;">
+    <div class="sdg-badge"><i class="fas fa-shield-halved"></i> SDG 16 — Peace, Justice & Strong Institutions</div>
+    <h1 class="hero">Combating <em>Misinformation</em><br>Through Social Engineering</h1>
+    <p class="hero-sub">How understanding influence, psychology, and manipulation is the first step to building a more truthful, just world.</p>
+    <a href="#intro" class="btn-primary"><i class="fas fa-compass"></i> Start Exploring</a>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">6×</div>
+        <div class="stat-label">Faster spread of false news<br><span style="font-size:0.7rem;">(MIT, 2018)</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3.6B</div>
+        <div class="stat-label">People targeted by<br>disinfo campaigns</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">78%</div>
+        <div class="stat-label">Adults can't identify<br>fake news reliably</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 1. INTRODUCTION ─── -->
+<section id="intro">
+  <div class="section-tag">Section 01</div>
+  <h2>What Is <span>Misinformation</span> & Why Does It Matter?</h2>
+  <p class="section-intro">Misinformation is not simply "fake news" — it's a spectrum of harmful information that exploits social engineering principles to manipulate reality.</p>
+
+  <div class="intro-grid reveal">
+    <div class="intro-main-card">
+      <h3>Defining the Information Disorder</h3>
+      <p style="color:var(--text-secondary); font-size:0.95rem;">Claire Wardle's landmark 2017 framework for First Draft defines information disorder across three categories — each differing in the <strong>intent to harm</strong> and <strong>falsity of content</strong>.</p>
+      <div class="tag-row">
+        <span class="tag">Misinformation</span>
+        <span class="tag amber">Disinformation</span>
+        <span class="tag red">Malinformation</span>
+        <span class="tag">Fake News</span>
+        <span class="tag amber">Deepfakes</span>
+        <span class="tag red">Propaganda</span>
+      </div>
+    </div>
+
+    <div class="sdg16-card reveal">
+      <div class="sdg-icon">⚖️</div>
+      <h3>SDG 16: Peace, Justice & Strong Institutions</h3>
+      <ul class="sdg-goals">
+        <li>Promote peaceful and inclusive societies</li>
+        <li>Ensure access to justice for all</li>
+        <li>Build accountable, transparent institutions</li>
+        <li>Reduce violence and all forms of corruption</li>
+        <li>Protect fundamental freedoms and rule of law</li>
+      </ul>
+    </div>
+
+    <div class="types-card reveal">
+      <h3>The Three-Part Framework</h3>
+      <div class="type-item">
+        <div class="type-icon mis"><i class="fas fa-exclamation"></i></div>
+        <div class="type-text">
+          <strong>Misinformation</strong>
+          <span>False content shared without harmful intent. Errors, satire mistaken as fact.</span>
+        </div>
+      </div>
+      <div class="type-item">
+        <div class="type-icon dis"><i class="fas fa-xmark"></i></div>
+        <div class="type-text">
+          <strong>Disinformation</strong>
+          <span>Deliberately false content created to deceive, destabilize, or manipulate.</span>
+        </div>
+      </div>
+      <div class="type-item">
+        <div class="type-icon mal"><i class="fas fa-skull"></i></div>
+        <div class="type-text">
+          <strong>Malinformation</strong>
+          <span>True information weaponized to harm individuals, groups, or nations.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <blockquote class="reveal" style="margin-top:2.5rem;">
+    <p>"False news spreads farther, faster, deeper, and more broadly than the truth in all categories of information, and the effects are more pronounced for false political news."</p>
+    <cite>— Vosoughi, Roy & Aral, Science, 2018 (MIT Media Lab)</cite>
+  </blockquote>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 2. PSYCHOLOGY ─── -->
+<section id="psychology">
+  <div class="section-tag">Section 02</div>
+  <h2>The <span>Psychology</span> of Belief & Deception</h2>
+  <p class="section-intro">Social engineering exploits predictable cognitive shortcuts. Understanding why we fall for misinformation is the first step to resisting it.</p>
+
+  <div class="bias-grid reveal">
+    <div class="bias-card">
+      <div class="bias-icon">🧲</div>
+      <h3>Confirmation Bias</h3>
+      <p>We seek, interpret, and remember information that confirms our pre-existing beliefs. Platforms amplify this through algorithmic filter bubbles.</p>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">📣</div>
+      <h3>Illusory Truth Effect</h3>
+      <p>Repeated exposure to false claims increases their perceived credibility — even when we know they are false. Repetition is a weapon.</p>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">😱</div>
+      <h3>Affect Heuristic</h3>
+      <p>Emotionally charged content (fear, anger, disgust) bypasses critical thinking. Misinformation is engineered to provoke strong emotional reactions.</p>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">👥</div>
+      <h3>Social Proof</h3>
+      <p>If many people share or believe something, others assume it must be true. "Going viral" acts as a credibility signal regardless of accuracy.</p>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">🏛️</div>
+      <h3>Authority Bias</h3>
+      <p>Content attributed to experts, officials, or institutions is trusted uncritically — even when fabricated. Impersonation is trivially easy online.</p>
+    </div>
+    <div class="bias-card">
+      <div class="bias-icon">⚡</div>
+      <h3>Cognitive Overload</h3>
+      <p>High-volume information environments exhaust critical faculties. Disinformation campaigns deliberately flood the zone to overwhelm fact-checking.</p>
+    </div>
+  </div>
+
+  <div class="stat-highlight reveal">
+    <div class="stat-highlight-num">6×</div>
+    <div class="stat-highlight-text">
+      <strong>False news spreads 6 times faster than true news on Twitter</strong>
+      Researchers at MIT analysed 126,000 stories shared by 3 million users over a decade. True stories took ~6× as long as false ones to reach 1,500 people. Humans, not bots, were responsible for the majority of this effect.
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top:2rem;">
+    <h3 style="font-size:1.15rem; margin-bottom:1rem;">Social Engineering Tactics Used in Disinfo Campaigns</h3>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:1rem;">
+      <div class="card" style="border-left:3px solid var(--red);">
+        <strong style="font-size:0.9rem; color:var(--red);">Firehose of Falsehoods</strong>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">Flood channels with contradictory claims to create confusion and distrust in all sources.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--amber);">
+        <strong style="font-size:0.9rem; color:var(--amber);">Astroturfing</strong>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">Create appearance of grassroots support using coordinated fake accounts and bots.</p>
+      </div>
+      <div class="card" style="border-left:3px solid var(--blue);">
+        <strong style="font-size:0.9rem; color:var(--blue);">Context Collapse</strong>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">Strip real events of context to make them appear to support a false narrative.</p>
+      </div>
+      <div class="card" style="border-left:3px solid #a855f7;">
+        <strong style="font-size:0.9rem; color:#a855f7;">Deepfake Injection</strong>
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-top:0.4rem;">AI-synthesized audio/video makes any public figure appear to say anything.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 3. CASE STUDIES ─── -->
+<section id="cases">
+  <div class="section-tag">Section 03</div>
+  <h2>Real-World <span>Case Studies</span></h2>
+  <p class="section-intro">Examine how misinformation has caused documented, measurable harm — from genocide to pandemic deaths — and what was learned.</p>
+
+  <div class="case-tabs reveal">
+    <button class="case-tab active" onclick="showCase('rohingya')">🇲🇲 Rohingya Crisis</button>
+    <button class="case-tab" onclick="showCase('covid')">🦠 COVID-19 Infodemic</button>
+    <button class="case-tab" onclick="showCase('election')">🗳️ Election Interference</button>
+    <button class="case-tab" onclick="showCase('ukraine')">🌐 Ukraine Info War</button>
+  </div>
+
+  <!-- Rohingya -->
+  <div id="case-rohingya" class="case-panel active reveal">
+    <div class="case-layout">
+      <div class="case-meta">
+        <span class="case-tag red">Genocide Catalyst</span>
+        <h3>Facebook & the Rohingya Genocide</h3>
+        <p>UN investigators concluded Facebook played a "determining role" in inciting violence against the Rohingya Muslim minority in Myanmar. Hate speech, fabricated atrocity stories, and fake profiles of Buddhist monks were used to manufacture outrage at scale.</p>
+        <ul class="case-facts">
+          <li><i class="fas fa-circle-dot"></i> Meta paid $725M settlement for privacy violations tied to the crisis</li>
+          <li><i class="fas fa-circle-dot"></i> 700,000+ Rohingya fled to Bangladesh as a result of violence</li>
+          <li><i class="fas fa-circle-dot"></i> Disinformation operatives included military psyop units</li>
+          <li><i class="fas fa-circle-dot"></i> Facebook had only 4 Burmese-speaking moderators in 2014</li>
+          <li><i class="fas fa-circle-dot"></i> UN called it "a textbook example of ethnic cleansing"</li>
+        </ul>
+      </div>
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">01</div>
+            <div class="tl-content">
+              <div class="tl-date">2012</div>
+              <div class="tl-text">Sectarian violence flares in Rakhine State; Facebook becomes dominant communications platform in Myanmar</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">02</div>
+            <div class="tl-content">
+              <div class="tl-date">2013–2016</div>
+              <div class="tl-text">Coordinated hate speech campaigns using fake accounts spread fabricated stories of Rohingya violence against Buddhists</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">03</div>
+            <div class="tl-content">
+              <div class="tl-date">Aug 2017</div>
+              <div class="tl-text">Military crackdown kills thousands; 700,000+ flee. UN calls it "textbook ethnic cleansing." Facebook apologises for slow response</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">04</div>
+            <div class="tl-content">
+              <div class="tl-date">2018</div>
+              <div class="tl-text">UN Fact-Finding Mission concludes Facebook played a "determining role." Meta removes 135 military-linked accounts</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-embed video-embed--link">
+          <a href="https://youtu.be/JLHSOKQoIbo" target="_blank" rel="noopener noreferrer" class="video-link-card">
+            <img src="https://img.youtube.com/vi/JLHSOKQoIbo/hqdefault.jpg" alt="Weaponizing Social Media: The Rohingya Crisis | CBS Reports">
+            <div class="video-link-overlay">
+              <div class="video-link-play"><i class="fab fa-youtube"></i></div>
+              <div class="video-link-label">Weaponizing Social Media: The Rohingya Crisis<br><span>CBS Reports — Watch on YouTube</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COVID -->
+  <div id="case-covid" class="case-panel reveal">
+    <div class="case-layout">
+      <div class="case-meta">
+        <span class="case-tag amber">Infodemic</span>
+        <h3>COVID-19: The Parallel Pandemic</h3>
+        <p>The WHO declared COVID-19 an "infodemic" — an overabundance of information, accurate and inaccurate, that made it hard for people to find reliable guidance. Conspiracy theories directly contributed to vaccine hesitancy and preventable deaths.</p>
+        <ul class="case-facts">
+          <li><i class="fas fa-circle-dot"></i> WHO: 800+ people killed by COVID misinformation in first 3 months</li>
+          <li><i class="fas fa-circle-dot"></i> "Plandemic" video was viewed 8M times before removal</li>
+          <li><i class="fas fa-circle-dot"></i> 5G tower arson attacks occurred in 20+ countries</li>
+          <li><i class="fas fa-circle-dot"></i> Ivermectin stockpiling created global drug shortage</li>
+          <li><i class="fas fa-circle-dot"></i> Vaccine misinformation linked to 300,000 preventable US deaths</li>
+        </ul>
+      </div>
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">01</div>
+            <div class="tl-content">
+              <div class="tl-date">Jan 2020</div>
+              <div class="tl-text">Social media fills information vacuum with conspiracy theories: bioweapon claims, 5G links, Bill Gates microchip narratives</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">02</div>
+            <div class="tl-content">
+              <div class="tl-date">Apr 2020</div>
+              <div class="tl-text">WHO declares "infodemic." Plandemic documentary spreads on YouTube; platforms scramble to remove</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">03</div>
+            <div class="tl-content">
+              <div class="tl-date">2021</div>
+              <div class="tl-text">Vaccine rollout met with organised disinformation. Anti-vax influencers reach 65M+ followers (Center for Countering Digital Hate)</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">04</div>
+            <div class="tl-content">
+              <div class="tl-date">2022–23</div>
+              <div class="tl-text">Studies estimate hundreds of thousands of preventable deaths in high-income countries due to vaccine hesitancy seeded by misinformation</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-embed video-embed--link">
+          <a href="https://youtu.be/MDGVsofXlrY" target="_blank" rel="noopener noreferrer" class="video-link-card">
+            <img src="https://img.youtube.com/vi/MDGVsofXlrY/hqdefault.jpg" alt="COVID-19 Infodemic overview">
+            <div class="video-link-overlay">
+              <div class="video-link-play"><i class="fab fa-youtube"></i></div>
+              <div class="video-link-label">COVID-19: The Parallel Pandemic<br><span>Watch on YouTube</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Election -->
+  <div id="case-election" class="case-panel reveal">
+    <div class="case-layout">
+      <div class="case-meta">
+        <span class="case-tag blue">Democracy Threat</span>
+        <h3>Election Interference & Digital Influence Operations</h3>
+        <p>From the Internet Research Agency's 2016 US operation to Cambridge Analytica's psychographic micro-targeting, elections have become battlegrounds for sophisticated disinformation campaigns exploiting social engineering at nation-state scale.</p>
+        <ul class="case-facts">
+          <li><i class="fas fa-circle-dot"></i> IRA reached 126M Facebook users with divisive content</li>
+          <li><i class="fas fa-circle-dot"></i> Cambridge Analytica harvested data of 87M users without consent</li>
+          <li><i class="fas fa-circle-dot"></i> Mueller Report: 1,000+ fake accounts operated by Russia</li>
+          <li><i class="fas fa-circle-dot"></i> Foreign influence ops documented in 81 countries (Oxford Internet Institute)</li>
+          <li><i class="fas fa-circle-dot"></i> Micro-targeting used psychographic OCEAN profiles to deliver fear-based ads</li>
+        </ul>
+      </div>
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">01</div>
+            <div class="tl-content">
+              <div class="tl-date">2014</div>
+              <div class="tl-text">Internet Research Agency (IRA) begins large-scale US social media operation; Facebook pages built to hundreds of thousands of followers</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">02</div>
+            <div class="tl-content">
+              <div class="tl-date">2016</div>
+              <div class="tl-text">Cambridge Analytica uses harvested Facebook data for psychographic micro-targeting in Brexit and US election campaigns</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">03</div>
+            <div class="tl-content">
+              <div class="tl-date">2018</div>
+              <div class="tl-text">Cambridge Analytica whistleblower Christopher Wylie exposes operation; company collapses; Zuckerberg testifies to Congress</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">04</div>
+            <div class="tl-content">
+              <div class="tl-date">2020–2024</div>
+              <div class="tl-text">Coordinated inauthentic behaviour documented in 81+ countries. AI-generated content makes attribution harder</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-embed video-embed--link">
+          <a href="https://www.youtube.com/live/RulB2UhlqNE" target="_blank" rel="noopener noreferrer" class="video-link-card">
+            <img src="https://img.youtube.com/vi/RulB2UhlqNE/hqdefault.jpg" alt="Election Interference & Digital Influence Operations">
+            <div class="video-link-overlay">
+              <div class="video-link-play"><i class="fab fa-youtube"></i></div>
+              <div class="video-link-label">Election Interference & Digital Influence Operations<br><span>Watch on YouTube</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ukraine -->
+  <div id="case-ukraine" class="case-panel reveal">
+    <div class="case-layout">
+      <div class="case-meta">
+        <span class="case-tag purple">Wartime Disinfo</span>
+        <h3>Ukraine: The First TikTok War & Deepfake Battlefield</h3>
+        <p>The Russia-Ukraine conflict became the most documented disinformation conflict in history, featuring state-sponsored deepfakes, viral old footage repurposed as new, and both sides deploying social engineering to control the narrative globally.</p>
+        <ul class="case-facts">
+          <li><i class="fas fa-circle-dot"></i> Deepfake of Zelensky surrendering was distributed on hacked news sites</li>
+          <li><i class="fas fa-circle-dot"></i> Meta, YouTube & TikTok removed millions of posts for coordinated manipulation</li>
+          <li><i class="fas fa-circle-dot"></i> EUvsDisinfo documented 15,000+ disinformation cases from Russian sources</li>
+          <li><i class="fas fa-circle-dot"></i> Video game footage shared as "combat footage" thousands of times</li>
+          <li><i class="fas fa-circle-dot"></i> Both state actors and volunteer "info warriors" participated in the conflict</li>
+        </ul>
+      </div>
+      <div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">01</div>
+            <div class="tl-content">
+              <div class="tl-date">Feb 2022</div>
+              <div class="tl-text">Invasion begins; disinformation campaigns immediately activate. Old Syria footage shared as Ukraine bombing within hours</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">02</div>
+            <div class="tl-content">
+              <div class="tl-date">Mar 2022</div>
+              <div class="tl-text">Zelensky deepfake distributed telling Ukrainian soldiers to surrender. Platform detection removed it within hours — but not before spread</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">03</div>
+            <div class="tl-content">
+              <div class="tl-date">Ongoing</div>
+              <div class="tl-text">EUvsDisinfo, NAFO, and volunteer OSINT networks counter Kremlin narratives in real time using open-source intelligence</div>
+            </div>
+          </div>
+        </div>
+        <div class="video-embed video-embed--link">
+          <a href="https://youtu.be/MimKIq5r6u0" target="_blank" rel="noopener noreferrer" class="video-link-card">
+            <img src="https://img.youtube.com/vi/MimKIq5r6u0/hqdefault.jpg" alt="Ukraine: The First TikTok War & Deepfake Battlefield">
+            <div class="video-link-overlay">
+              <div class="video-link-play"><i class="fab fa-youtube"></i></div>
+              <div class="video-link-label">Ukraine: The First TikTok War & Deepfake Battlefield<br><span>Watch on YouTube</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 4. DEFENDERS ─── -->
+<section id="defenders">
+  <div class="section-tag">Section 04</div>
+  <h2>The <span>Defenders</span>: Who Fights Back?</h2>
+  <p class="section-intro">Ethical practitioners of social engineering principles — from cybersecurity professionals to platform trust teams — are on the frontlines of the information war.</p>
+
+  <div class="role-grid reveal">
+    <div class="role-card">
+      <div class="role-icon b"><i class="fas fa-user-secret"></i></div>
+      <h3>Ethical Hackers & Red Teams</h3>
+      <p>Penetration testers and red team operators use social engineering techniques offensively in controlled environments — helping organisations understand their human vulnerabilities before attackers exploit them.</p>
+      <ul>
+        <li>Phishing simulation campaigns</li>
+        <li>Pretexting & impersonation tests</li>
+        <li>Vulnerability assessments for disinfo</li>
+        <li>Training scenario development</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-icon a"><i class="fas fa-magnifying-glass-chart"></i></div>
+      <h3>OSINT & Fact-Checking Organisations</h3>
+      <p>Organisations like Bellingcat, First Draft, Full Fact, and Snopes apply investigative journalism and open-source intelligence to trace disinformation campaigns to their source.</p>
+      <ul>
+        <li>Reverse image & video search</li>
+        <li>Geolocation & metadata analysis</li>
+        <li>Network analysis of coordinated accounts</li>
+        <li>Public source verification chains</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-icon g"><i class="fas fa-robot"></i></div>
+      <h3>Platform Trust & Safety Teams</h3>
+      <p>Major platforms deploy AI-assisted detection, human moderators, and policy frameworks to identify coordinated inauthentic behaviour, state-sponsored operations, and viral misinformation.</p>
+      <ul>
+        <li>Content provenance tracking (C2PA)</li>
+        <li>Coordinated inauthentic behaviour detection</li>
+        <li>Prebunking & friction interventions</li>
+        <li>Labelling & reduced amplification policies</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-icon r"><i class="fas fa-graduation-cap"></i></div>
+      <h3>Media Literacy Educators</h3>
+      <p>Researchers, educators, and NGOs work on "psychological inoculation" — prebunking known manipulation tactics before people are exposed, building cognitive resistance at population scale.</p>
+      <ul>
+        <li>SIFT framework (Stop, Investigate, Find, Trace)</li>
+        <li>Inoculation theory & prebunking</li>
+        <li>Digital literacy curricula</li>
+        <li>Go Viral! & Bad News games</li>
+      </ul>
+    </div>
+  </div>
+
+  <blockquote class="reveal" style="margin-top:2.5rem;">
+    <p>"The best way to fight misinformation is not to correct it after the fact, but to inoculate people against the techniques used to create it in the first place."</p>
+    <cite>— Sander van der Linden, Cambridge Social Decision-Making Lab</cite>
+  </blockquote>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 5. TOOLS & SIMULATOR ─── -->
+<section id="tools">
+  <div class="section-tag">Section 05</div>
+  <h2>Tools & <span>Techniques</span> for Truth</h2>
+  <p class="section-intro">A growing ecosystem of tools — from AI detectors to fact-checking platforms — is helping individuals and institutions push back against information disorder.</p>
+
+  <div class="tools-grid reveal">
+    <div class="tool-card">
+      <div class="tool-logo">🔍</div>
+      <h3>Google Fact Check Explorer</h3>
+      <p>Search engine for fact-checks indexed from credentialed fact-checking organisations worldwide. Uses ClaimReview schema for structured verdicts.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-logo">🖼️</div>
+      <h3>InVID / WeVerify</h3>
+      <p>Professional-grade video verification toolkit used by journalists. Breaks videos into keyframes for reverse image search and metadata extraction.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-logo">🤖</div>
+      <h3>AI Content Detection</h3>
+      <p>Tools like Hive Moderation, Winston AI, and GPTZero detect AI-generated text. Microsoft Azure & Adobe's Content Credentials track image provenance.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-logo">📰</div>
+      <h3>NewsGuard</h3>
+      <p>Browser extension that rates news sources using 9 journalistic criteria with human-reviewed trust scores. Used by schools, libraries, and military information units.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-logo">🌐</div>
+      <h3>Botometer</h3>
+      <p>Indiana University tool that analyses Twitter/X accounts for bot-like behaviour using machine learning trained on known automated accounts.</p>
+    </div>
+    <div class="tool-card">
+      <div class="tool-logo">🧠</div>
+      <h3>Bad News / Go Viral</h3>
+      <p>Psychological inoculation games developed by Cambridge researchers. Players act as a disinformation creator to learn manipulation techniques and build cognitive resistance.</p>
+    </div>
+  </div>
+
+  <!-- FACT-CHECK SIMULATOR -->
+  <div class="fc-simulator reveal">
+    <div class="fc-header">
+      <div class="fc-header-icon"><i class="fas fa-shield-halved"></i></div>
+      <div>
+        <h3>Fact-Check Simulator</h3>
+        <span><span class="pulse"></span>Try entering a claim or pick a sample</span>
+      </div>
+    </div>
+    <div class="fc-input-row">
+      <input type="text" id="fc-input" placeholder="Enter a claim to fact-check, e.g. 'COVID vaccines contain microchips'...">
+      <button class="btn-check" onclick="factCheck()"><i class="fas fa-magnifying-glass"></i> Check</button>
+    </div>
+    <div class="fc-samples">
+      <button class="fc-sample-btn" onclick="setFC(this.textContent)">COVID vaccines contain microchips</button>
+      <button class="fc-sample-btn" onclick="setFC(this.textContent)">Rohingya crisis was caused by Facebook</button>
+      <button class="fc-sample-btn" onclick="setFC(this.textContent)">5G towers spread coronavirus</button>
+      <button class="fc-sample-btn" onclick="setFC(this.textContent)">False news spreads faster than true news</button>
+      <button class="fc-sample-btn" onclick="setFC(this.textContent)">Cambridge Analytica harvested 87 million profiles</button>
+    </div>
+    <div class="fc-result" id="fc-result"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 6. QUIZ ─── -->
+<section id="quiz">
+  <div class="section-tag">Section 06</div>
+  <h2>Test Your <span>Misinformation Radar</span></h2>
+  <p class="section-intro">Can you tell fact from fiction? These 5 claims are drawn from real disinformation campaigns. Think carefully before answering.</p>
+
+  <div class="quiz-container reveal">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div id="quiz-content"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── 7. CALL TO ACTION ─── -->
+<div id="cta">
+  <div class="cta-inner">
+    <div class="section-tag">Section 07</div>
+    <h2>Take <span>Action</span> Today</h2>
+    <p class="section-intro">Every actor in the information ecosystem has a role to play. Here's where to start.</p>
+
+    <div class="cta-grid reveal">
+      <div class="cta-card">
+        <div class="cta-card-icon">👤</div>
+        <h3>For Individuals</h3>
+        <ul class="cta-steps">
+          <li>Pause before sharing — apply the SIFT method</li>
+          <li>Check sources using lateral reading</li>
+          <li>Learn to reverse image search content</li>
+          <li>Complete the Bad News inoculation game</li>
+          <li>Report disinformation to platform tools</li>
+          <li>Diversify your information diet</li>
+          <li>Practice emotional awareness before sharing</li>
+        </ul>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-icon">🏛️</div>
+        <h3>For Governments & Institutions</h3>
+        <ul class="cta-steps">
+          <li>Enforce platform transparency laws (EU DSA)</li>
+          <li>Fund independent fact-checking organisations</li>
+          <li>Mandate media literacy in school curricula</li>
+          <li>Establish rapid-response disinformation units</li>
+          <li>Require AI-generated content labelling</li>
+          <li>Support cross-border coordination (e.g. EUvsDisinfo)</li>
+          <li>Protect journalists and whistleblowers</li>
+        </ul>
+      </div>
+      <div class="cta-card">
+        <div class="cta-card-icon">💻</div>
+        <h3>For Tech Companies</h3>
+        <ul class="cta-steps">
+          <li>Implement C2PA content provenance standards</li>
+          <li>Deploy friction on viral unverified content</li>
+          <li>Invest in multilingual moderation teams</li>
+          <li>Prioritise authoritative sources algorithmically</li>
+          <li>Publish transparency reports on disinfo actions</li>
+          <li>Provide researcher API access for accountability</li>
+          <li>Run prebunking campaigns at scale</li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="download-btn reveal" onclick="downloadChecklist()">
+      <i class="fas fa-download"></i> Download: 10 Ways to Fight Misinformation (Checklist)
+    </button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ─── 8. REFERENCES ─── -->
+<section id="refs">
+  <div class="section-tag">Section 08</div>
+  <h2>References & <span>Resources</span></h2>
+  <p class="section-intro">Primary sources, tools, and recommended reading for deeper engagement with this topic.</p>
+
+  <div class="ref-grid reveal">
+    <div class="ref-card">
+      <div class="ref-type research">Research</div>
+      <h4>The Science of Fake News</h4>
+      <p>Vosoughi, Roy & Aral — Science, 2018. The definitive study on misinformation spread velocity.</p>
+      <a href="https://www.science.org/doi/10.1126/science.aap9559" target="_blank"><i class="fas fa-external-link-alt"></i> science.org</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type report">Report</div>
+      <h4>UN SDG 16 Progress Report</h4>
+      <p>United Nations — 2023. Progress tracker on Peace, Justice & Strong Institutions globally.</p>
+      <a href="https://sdgs.un.org/goals/goal16" target="_blank"><i class="fas fa-external-link-alt"></i> sdgs.un.org</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type media">Documentary</div>
+      <h4>The Social Dilemma (2020)</h4>
+      <p>Netflix documentary examining how social media platforms are engineered to exploit human psychology.</p>
+      <a href="https://www.thesocialdilemma.com" target="_blank"><i class="fas fa-external-link-alt"></i> thesocialdilemma.com</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type media">Documentary</div>
+      <h4>The Great Hack (2019)</h4>
+      <p>Netflix documentary on Cambridge Analytica and the weaponisation of personal data in elections.</p>
+      <a href="https://www.netflix.com/title/80117542" target="_blank"><i class="fas fa-external-link-alt"></i> Netflix</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type tool">Tool</div>
+      <h4>First Draft — Essential Guide</h4>
+      <p>Claire Wardle's framework for information disorder. The definitive taxonomy of misinformation types.</p>
+      <a href="https://firstdraftnews.org" target="_blank"><i class="fas fa-external-link-alt"></i> firstdraftnews.org</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type tool">Tool</div>
+      <h4>Bad News Game (Cambridge)</h4>
+      <p>Psychological inoculation game teaching misinformation tactics. Play to build cognitive immunity.</p>
+      <a href="https://www.getbadnews.com" target="_blank"><i class="fas fa-external-link-alt"></i> getbadnews.com</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type report">Report</div>
+      <h4>EUvsDisinfo Database</h4>
+      <p>15,000+ documented disinformation cases from Russian state sources, maintained by EU East StratCom Task Force.</p>
+      <a href="https://euvsdisinfo.eu" target="_blank"><i class="fas fa-external-link-alt"></i> euvsdisinfo.eu</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type research">Research</div>
+      <h4>Oxford Internet Institute — Computational Propaganda</h4>
+      <p>Annual global inventory of social media manipulation by state actors across 81 countries.</p>
+      <a href="https://oii.ox.ac.uk/research/projects/computational-propaganda/" target="_blank"><i class="fas fa-external-link-alt"></i> oii.ox.ac.uk</a>
+    </div>
+    <div class="ref-card">
+      <div class="ref-type tool">Tool</div>
+      <h4>Bellingcat OSINT Toolkit</h4>
+      <p>Open-source intelligence tools and guides used by professional investigators and journalists worldwide.</p>
+      <a href="https://www.bellingcat.com/category/resources/how-tos/" target="_blank"><i class="fas fa-external-link-alt"></i> bellingcat.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Created for Social Engineering Class — <strong>Combating Misinformation: SDG 16</strong> · Abhiraj · 2025</p>
+  <p style="margin-top:0.5rem;">Built with HTML, CSS & JavaScript · Fonts: Playfair Display, DM Sans, JetBrains Mono</p>
+</footer>
+
+<script>
+  // ─── NAV ───
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ─── CASE STUDY TABS ───
+  function showCase(id) {
+    document.querySelectorAll('.case-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.case-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('case-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ─── FACT-CHECK SIMULATOR ───
+  const factDB = [
+    {
+      keywords: ['microchip','chip','vaccine','5g vaccine','bill gates'],
+      verdict:'MISLEADING / FALSE', type:'fake',
+      explanation:'Multiple independent investigations have confirmed COVID-19 vaccines contain no microchips or tracking devices. Vaccines contain mRNA or viral vector components, stabilisers, and salts. The needle gauge used is far too small for any electronic component. This claim was rated FALSE by AFP, Reuters, PolitiFact, and WHO.',
+      sources:'WHO Mythbusters · Reuters Fact Check · PolitiFact'
+    },
+    {
+      keywords:['rohingya','facebook','myanmar','genocide'],
+      verdict:'PARTIALLY TRUE (Complex)', type:'mixed',
+      explanation:'UN investigators did conclude Facebook played a "determining role" in inciting violence against the Rohingya. However, Facebook alone did not "cause" the crisis — deep-rooted ethnic tensions, military operations, and governmental failures were primary drivers. The platform\'s algorithmic amplification of hate speech significantly accelerated violence.',
+      sources:'UN Fact-Finding Mission Report 2018 · BBC · Reuters'
+    },
+    {
+      keywords:['5g','coronavirus','spread','cause','tower'],
+      verdict:'FALSE', type:'fake',
+      explanation:'Viruses cannot travel on radio waves or mobile networks. COVID-19 was detected in countries without any 5G infrastructure at all. The 5G-COVID conspiracy theory led to arson attacks on phone towers in the UK, Netherlands, and other countries. This claim has been comprehensively debunked by WHO, FULL FACT, and independent scientists.',
+      sources:'Full Fact · WHO · ICNIRP'
+    },
+    {
+      keywords:['false news','faster','true','mit','spread','misinformation'],
+      verdict:'TRUE', type:'real',
+      explanation:'This is a well-established research finding. Vosoughi, Roy & Aral (Science, 2018) analysed 126,000 stories spread on Twitter from 2006–2017. False news was 70% more likely to be retweeted than true news, reached people 6× faster, and spread to 10× more people. Human behaviour — not bots — was the primary driver.',
+      sources:'Vosoughi, Roy & Aral — Science, Vol.359, 2018'
+    },
+    {
+      keywords:['cambridge analytica','87','million','87 million','profile','harvest','data'],
+      verdict:'TRUE', type:'real',
+      explanation:'Cambridge Analytica harvested data of approximately 87 million Facebook users without their explicit consent, using a quiz app (thisisyourdigitallife) developed by Aleksandr Kogan. This was confirmed by Facebook in 2018. The scandal led to Zuckerberg\'s Congressional testimony, a $5B FTC fine against Facebook, and the eventual collapse of Cambridge Analytica.',
+      sources:'Facebook Newsroom · FTC Report · UK ICO Investigation'
+    }
+  ];
+
+  function setFC(text) {
+    document.getElementById('fc-input').value = text;
+    factCheck();
+  }
+
+  function factCheck() {
+    const input = document.getElementById('fc-input').value.toLowerCase().trim();
+    if(!input) return;
+    const resultDiv = document.getElementById('fc-result');
+    const match = factDB.find(item => item.keywords.some(kw => input.includes(kw)));
+    if(match) {
+      resultDiv.className = 'fc-result show ' + match.type;
+      const icon = match.type === 'real' ? '✅' : match.type === 'fake' ? '❌' : '⚠️';
+      resultDiv.innerHTML = `
+        <div class="fc-result-header">
+          <span style="font-size:1.5rem">${icon}</span>
+          <span class="fc-verdict ${match.type}">${match.verdict}</span>
+        </div>
+        <div class="fc-explanation">${match.explanation}</div>
+        <div class="fc-sources"><i class="fas fa-bookmark" style="margin-right:0.3rem"></i><strong>Sources:</strong> ${match.sources}</div>
+      `;
+    } else {
+      resultDiv.className = 'fc-result show mixed';
+      resultDiv.innerHTML = `
+        <div class="fc-result-header">
+          <span style="font-size:1.5rem">🔎</span>
+          <span class="fc-verdict mixed">VERIFICATION REQUIRED</span>
+        </div>
+        <div class="fc-explanation">This claim isn't in our sample database. In a real fact-check, you would: <strong>(1)</strong> Search Google Fact Check Explorer, <strong>(2)</strong> Check Snopes, PolitiFact, AFP Fact Check or Full Fact, <strong>(3)</strong> Trace the claim to its original source, <strong>(4)</strong> Apply the SIFT method: Stop · Investigate the source · Find better coverage · Trace claims.</div>
+        <div class="fc-sources"><a href="https://toolbox.google.com/factcheck/explorer" target="_blank">→ Try Google Fact Check Explorer</a></div>
+      `;
+    }
+  }
+  document.getElementById('fc-input').addEventListener('keydown', e => { if(e.key==='Enter') factCheck(); });
+
+  // ─── QUIZ ───
+  const quizData = [
+    {
+      q: 'Evaluate this claim:',
+      claim: '"Scientists have proven that the COVID-19 virus was created in a laboratory in Wuhan, China."',
+      options: ['TRUE — proven by scientists', 'FALSE — definitively natural', 'UNPROVEN — under investigation', 'MISLEADING — misrepresents evidence'],
+      correct: 2,
+      feedback: 'CORRECT: As of 2024, the origin of COVID-19 remains scientifically contested. Multiple investigative bodies — including the WHO and various intelligence agencies — have reached different conclusions. No definitive proof of lab origin has been published in peer-reviewed literature, nor has the zoonotic origin theory been conclusively proven. Claims of "scientific proof" on either side are misleading.'
+    },
+    {
+      q: 'Evaluate this claim:',
+      claim: '"Drinking bleach or disinfectant can cure COVID-19. It kills the virus inside your body."',
+      options: ['TRUE — disinfectants kill viruses', 'FALSE — extremely dangerous', 'MIXED — diluted solutions may help', 'UNPROVEN — needs more study'],
+      correct: 1,
+      feedback: 'CORRECT: This is dangerously FALSE. Household disinfectants are toxic to human tissue. Ingesting them causes severe chemical burns, organ failure, and death. This claim circulated after a political briefing about UV light and disinfectant in April 2020. Poison control centers reported a spike in disinfectant-related calls. Never ingest or inject disinfectants.'
+    },
+    {
+      q: 'Evaluate this claim:',
+      claim: '"Facebook has stated that it will begin charging users $9.99/month starting next year unless they share this post."',
+      options: ['TRUE — Facebook announced this', 'FALSE — classic chain hoax', 'POSSIBLE — platform monetisation plans', 'MIXED — some features may be paid'],
+      correct: 1,
+      feedback: 'CORRECT: This is a long-running viral hoax that resurfaces periodically with updated dates. Facebook/Meta has never charged for basic access. It\'s a classic "chain letter" format designed to generate shares (engagement). The social engineering tactic used here is urgency + social proof — sharing feels like protective action. First documented as early as 2009.'
+    },
+    {
+      q: 'Evaluate this claim:',
+      claim: '"MIT researchers found that false news spreads six times faster on social media than true news."',
+      options: ['TRUE — confirmed research finding', 'FALSE — no such study exists', 'MISLEADING — oversimplifies findings', 'UNPROVEN — needs replication'],
+      correct: 0,
+      feedback: 'CORRECT: This IS true and is backed by the landmark Vosoughi, Roy & Aral study published in Science (2018). The study found false news was 70% more likely to be retweeted, reached 1,500 people ~6x faster than true news, and spread to 10x as many users. Notably, human behaviour — not automated bots — was the primary driver.'
+    },
+    {
+      q: 'Evaluate this claim:',
+      claim: '"Ukraine created biobiolabs with US funding to develop biological weapons targeting Russian-speaking populations."',
+      options: ['TRUE — US funded biolabs in Ukraine', 'FALSE — no US biolabs exist in Ukraine', 'MISLEADING — real labs misrepresented', 'UNPROVEN — classified information'],
+      correct: 2,
+      feedback: 'CORRECT: MISLEADING. Ukraine does host biological research labs partly funded through the US Cooperative Threat Reduction program — a post-Cold-War programme to safely secure Soviet-era biological material. These are public health and biosurveillance facilities, not weapons labs. The claim deliberately misrepresents legitimate public health infrastructure as a weapons program — a documented Russian information operation tactic.'
+    }
+  ];
+
+  let currentQ = 0, score = 0, answered = false;
+
+  function initQuiz() {
+    const prog = document.getElementById('quiz-progress');
+    prog.innerHTML = quizData.map((_, i) => `<div class="qp-dot ${i === 0 ? 'current' : ''}"></div>`).join('');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    if(currentQ >= quizData.length) { renderScore(); return; }
+    answered = false;
+    const q = quizData[currentQ];
+    document.getElementById('quiz-content').innerHTML = `
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-claim">${q.claim}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `<button class="quiz-btn" onclick="answerQuiz(${i})">${opt}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfeedback"></div>
+      <div class="quiz-nav">
+        <span class="quiz-counter">Question ${currentQ + 1} of ${quizData.length}</span>
+        <button class="btn-primary" onclick="nextQuestion()" style="display:none; padding:0.6rem 1.5rem; font-size:0.85rem;" id="qnext">
+          ${currentQ < quizData.length - 1 ? 'Next Question →' : 'See Results →'}
+        </button>
+      </div>
+    `;
+  }
+
+  function answerQuiz(idx) {
+    if(answered) return;
+    answered = true;
+    const q = quizData[currentQ];
+    const btns = document.querySelectorAll('.quiz-btn');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if(i === q.correct) b.classList.add('correct');
+      else if(i === idx && idx !== q.correct) b.classList.add('wrong');
+    });
+    const correct = idx === q.correct;
+    if(correct) score++;
+    const fb = document.getElementById('qfeedback');
+    fb.className = 'quiz-feedback show ' + (correct ? 'correct' : 'wrong');
+    fb.innerHTML = (correct ? '✅ ' : '❌ ') + q.feedback;
+    document.getElementById('qnext').style.display = 'inline-flex';
+    updateProgress();
+  }
+
+  function nextQuestion() {
+    currentQ++;
+    updateProgress();
+    renderQuestion();
+  }
+
+  function updateProgress() {
+    const dots = document.querySelectorAll('.qp-dot');
+    dots.forEach((d, i) => {
+      d.className = 'qp-dot';
+      if(i < currentQ) d.classList.add('done');
+      else if(i === currentQ) d.classList.add('current');
+    });
+  }
+
+  function renderScore() {
+    const pct = Math.round((score / quizData.length) * 100);
+    const msg = pct === 100 ? '🏆 Perfect score! You\'re misinformation-proof.' :
+                pct >= 80 ? '🎯 Excellent critical thinking skills!' :
+                pct >= 60 ? '📚 Good instincts — keep practising!' :
+                '🔍 Keep building your media literacy skills!';
+    document.getElementById('quiz-content').innerHTML = `
+      <div class="quiz-score">
+        <div class="quiz-score-num">${score}/${quizData.length}</div>
+        <p>${msg}</p>
+        <p style="font-size:0.85rem; color:var(--text-muted);">You scored ${pct}% — ${pct >= 80 ? 'above' : 'below'} the average of 64% in media literacy assessments.</p>
+        <button class="btn-primary" onclick="currentQ=0;score=0;initQuiz();" style="margin-top:0.5rem;">
+          <i class="fas fa-rotate-right"></i> Try Again
+        </button>
+      </div>
+    `;
+  }
+
+  initQuiz();
+
+  // ─── DOWNLOAD CHECKLIST ───
+  function downloadChecklist() {
+    const content = `COMBATING MISINFORMATION: YOUR 10-STEP CHECKLIST
+SDG 16 — Peace, Justice & Strong Institutions
+================================================
+
+✅ 1. PAUSE BEFORE YOU SHARE
+   Take 3 seconds. Ask: "Do I actually know this is true?"
+
+✅ 2. CHECK THE SOURCE
+   Who published this? Is this a credible, independent outlet?
+
+✅ 3. READ BEYOND THE HEADLINE
+   Headlines are designed to provoke clicks. Read the full article.
+
+✅ 4. VERIFY WITH LATERAL READING
+   Open a new tab. Search the claim across multiple sources.
+
+✅ 5. REVERSE IMAGE SEARCH
+   Use Google Images or TinEye to verify photos are what they claim to be.
+
+✅ 6. CHECK THE DATE
+   Is this old news being reshared out of context?
+
+✅ 7. CONSIDER YOUR OWN BIASES
+   Does this confirm what you already believe? That's a warning sign.
+
+✅ 8. USE FACT-CHECKING TOOLS
+   → Google Fact Check Explorer: toolbox.google.com/factcheck/explorer
+   → Snopes: snopes.com
+   → PolitiFact: politifact.com
+   → Full Fact: fullfact.org
+
+✅ 9. REPORT WHAT YOU FIND
+   Use platform reporting tools. Support fact-checkers by sharing their work.
+
+✅ 10. BUILD YOUR INOCULATION
+   Play Bad News (getbadnews.com) to learn manipulation tactics firsthand.
+
+================================================
+Sources: First Draft, SIFT Method (Mike Caulfield), WHO Infodemic Resources
+Created for Social Engineering Class — SDG 16 Presentation
+================================================`;
+    const blob = new Blob([content], {type:'text/plain'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'fight-misinformation-checklist.txt';
+    a.click();
+  }
+  // ─── PRESENTATION MODE ───
+  const SLIDE_IDS = ['hero','intro','psychology','cases','defenders','tools','quiz','cta','refs'];
+  let currentSlide = 0;
+  let presenting = false;
+
+  // Placeholders to restore original positions on exit
+  const placeholders = [];
+
+  function buildSlides() {
+    const wrapper = document.getElementById('slideWrapper');
+    wrapper.innerHTML = '';
+    placeholders.length = 0;
+
+    SLIDE_IDS.forEach((id, i) => {
+      const source = document.getElementById(id);
+      if (!source) return;
+
+      // Insert a placeholder comment node where the element currently lives
+      const ph = document.createComment('slide-placeholder-' + id);
+      source.parentNode.insertBefore(ph, source);
+      placeholders.push({ ph, parent: source.parentNode, el: source });
+
+      // Wrap in slide div
+      const slide = document.createElement('div');
+      slide.className = 'slide' + (i === 0 ? ' active' : '');
+      slide.dataset.index = i;
+
+      const inner = document.createElement('div');
+      inner.className = 'slide-inner';
+      inner.appendChild(source);   // move the real element
+      slide.appendChild(inner);
+      wrapper.appendChild(slide);
+
+      // Make sure reveal elements are visible inside slides
+      source.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    });
+
+    // Build dots
+    const dotsEl = document.getElementById('slideDots');
+    dotsEl.innerHTML = '';
+    SLIDE_IDS.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'slide-dot' + (i === 0 ? ' active' : '');
+      d.onclick = () => goToSlide(i);
+      dotsEl.appendChild(d);
+    });
+
+    updateNav();
+  }
+
+  function destroySlides() {
+    // Move each real element back to its original position
+    placeholders.forEach(({ ph, parent, el }) => {
+      parent.insertBefore(el, ph);
+      ph.parentNode && ph.parentNode.removeChild(ph);
+    });
+    placeholders.length = 0;
+    document.getElementById('slideWrapper').innerHTML = '';
+  }
+
+  function togglePresentation() {
+    presenting = !presenting;
+    const btn = document.getElementById('presentBtn');
+    if (presenting) {
+      currentSlide = 0;
+      document.body.classList.add('presentation-mode');
+      btn.innerHTML = '<i class="fas fa-xmark"></i> Exit';
+      buildSlides();
+    } else {
+      document.body.classList.remove('presentation-mode');
+      btn.innerHTML = '<i class="fas fa-presentation-screen"></i> Present';
+      destroySlides();
+    }
+  }
+
+  function goToSlide(index) {
+    if (!presenting) return;
+    const slides = document.querySelectorAll('#slideWrapper .slide');
+    if (index < 0 || index >= slides.length) return;
+
+    const prev = slides[currentSlide];
+    prev.classList.add('exit-left');
+    prev.classList.remove('active');
+    setTimeout(() => prev.classList.remove('exit-left'), 450);
+
+    currentSlide = index;
+    const next = slides[currentSlide];
+    next.classList.add('active');
+    next.scrollTop = 0;
+    updateNav();
+  }
+
+  function changeSlide(dir) { goToSlide(currentSlide + dir); }
+
+  function updateNav() {
+    const total = SLIDE_IDS.length;
+    document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${total}`;
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === total - 1;
+    document.querySelectorAll('.slide-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!presenting) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); changeSlide(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+    if (e.key === 'Escape') togglePresentation();
+  });
+</script>
+</body>
+</html>
