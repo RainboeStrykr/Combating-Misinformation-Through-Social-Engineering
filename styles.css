@@ -528,6 +528,14 @@
     padding: 2rem 2rem 2rem;
   }
 
+  /* Move Exit button to top left in presentation mode */
+  body.presentation-mode .present-toggle {
+    top: 1.5rem;
+    left: 1.5rem;
+    right: auto;
+    bottom: auto;
+  }
+
   /* slide nav bar */
   .slide-nav {
     display: none;
