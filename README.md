@@ -1,7 +1,7 @@
 # Combating Misinformation — SDG 16
-### Social Engineering Class Presentation Website
+### Social Engineering Class Presentation 
 
-A modern, dark-mode, interactive single-page website covering the role of social engineering in combating misinformation, aligned with **UN Sustainable Development Goal 16** (Peace, Justice & Strong Institutions).
+A modern, dark-mode, interactive presentation covering the role of social engineering in combating misinformation, aligned with **UN Sustainable Development Goal 16** (Peace, Justice & Strong Institutions).
 
 ---
 
@@ -91,10 +91,4 @@ Then open `http://localhost:8080` in your browser.
 
 ---
 
-## 🛠 Browser Compatibility
-
-Tested on: Chrome 120+, Firefox 121+, Safari 17+, Edge 120+
-
----
-
-*Created for Social Engineering Class — SDG 16 Presentation*
+*Created by Abhiraj Bhowmick*
