@@ -101,10 +101,8 @@ Then open `http://localhost:8080` in your browser.
 ```
 Combating-Misinformation-Through-Social-Engineering/
 ├── index.html              # Main presentation (single file, ~3000 lines)
-├── README.md               # This file
-├── slide_content.md        # Full text content reference
-├── presentation_spec.md    # Design system & interaction specs
-└── assets/                 # (empty — all assets via CDN)
+├── styles.css              # Design system in a single CSS file
+└── README.md               # This file
 ```
 
 ---
