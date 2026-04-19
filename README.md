@@ -1,20 +1,12 @@
 # Combating Misinformation Through Social Engineering
 
-> A social engineering class presentation exploring the role of misinformation in society, the psychology behind belief formation, real-world case studies, and defense strategies — aligned with **UN Sustainable Development Goal 16** (Peace, Justice & Strong Institutions).
-
----
-
-## Author
-
-| Name | Role |
-|---|---|
-| Abhiraj Bhowmick | Creator & Presenter |
+> A social engineering class presentation exploring the role of misinformation in society, the psychology behind belief formation, real-world case studies, and defence strategies — aligned with **UN Sustainable Development Goal 16** (Peace, Justice & Strong Institutions).
 
 ---
 
 ## About
 
-This is an interactive, dark-mode web presentation covering the full stack of misinformation detection and combat — from information disorder taxonomy and cognitive psychology to real-world case studies and actionable defense tools.
+This is an interactive, dark-mode web presentation covering the full stack of misinformation detection and combat — from information disorder taxonomy and cognitive psychology to real-world case studies and actionable defence tools.
 
 The presentation is built as a **single HTML file** with vanilla JavaScript, requiring no build step, server, or dependencies to run. It uses CSS scroll-driven animations, tabbed interfaces, and a simulated fact-check engine.
 
